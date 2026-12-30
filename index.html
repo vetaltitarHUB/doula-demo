@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Приклад сайту для акушерки або доули</title>
+<meta name="description" content="Приклад сайту: про вас, послуги й ціни, часті запитання та форма запису.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Готовий сайт для акушерки або доули">
+<meta property="og:description" content="Про вас, послуги й ціни, часті запитання та форма запису. Тут будуть ваше ім’я та фото.">
+<meta property="og:url" content="https://vetaltitarhub.github.io/doula-demo/">
+<meta property="og:image" content="https://vetaltitarhub.github.io/doula-demo/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="theme-color" content="#F4FAF8">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="preload" as="image" href="img/etap1.webp" fetchpriority="high">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marmelad&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Светлый мятный сайт. Каждая глава: малыш на весь экран (картинка прилипает к экрану),
+   поверх — белые полупрозрачные окна. Текст в главе можно удлинять сколько угодно. */
+:root{--mint:#F4FAF8;--mint2:#E3F2EE;--sage:#A9D6CB;--teal:#2f7f77;--ink:#16302d;--text:#263b38;--muted:#4b625e;--coral:#d9623f;
+  --serif:Marmelad,"Segoe UI",sans-serif;--sans:Nunito,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{overflow-x:hidden}
+body{margin:0;background:var(--mint);color:var(--text);font:500 1.15rem/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding-left:24px;padding-right:24px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink);line-height:1.08;margin:0}
+h1{font-size:clamp(2.2rem,4.2vw,4.4rem);line-height:1.15}
+h2{font-size:clamp(1.7rem,3.1vw,2.7rem);line-height:1.2}
+.sub{font-family:var(--serif);font-size:1.16rem;color:var(--muted);margin:8px 0 0}
+
+/* глава: фон-малыш на весь экран + окна поверх */
+/* сцена: все малыши лежат друг на друге на одном месте; при прокрутке текущий гаснет в мятный туман, следующий разгорается */
+#stage{position:fixed;inset:0;z-index:0;pointer-events:none;background:var(--mint)}
+#stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:66% 50%;opacity:0;will-change:opacity}
+#stage:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(244,250,248,.55),rgba(244,250,248,0) 55%)}
+@media (prefers-reduced-motion:no-preference){
+  #stage .live{animation:live 7s ease-in-out infinite;transform-origin:66% 50%}
+}
+@keyframes live{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+.ch{position:relative;z-index:1}
+.panes{padding:5vh 24px 9vh;display:grid;gap:26px}
+.ch:first-child .panes{padding-top:0}
+
+/* белые окна */
+.win{max-width:600px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.95);border-radius:30px;padding:34px 38px;
+  -webkit-backdrop-filter:blur(16px) saturate(1.1);backdrop-filter:blur(16px) saturate(1.1);box-shadow:0 24px 60px rgba(47,127,119,.12)}
+.win.wide{max-width:none}
+.btn{display:inline-block;font:800 1.08rem var(--sans);text-decoration:none;cursor:pointer;border:0;background:var(--teal);color:#fff;
+  padding:17px 32px;border-radius:999px;box-shadow:0 12px 28px rgba(47,127,119,.28);transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 18px 36px rgba(47,127,119,.34)}
+.btn.alt{background:#fff;color:var(--teal);box-shadow:0 8px 20px rgba(47,127,119,.12)}
+
+header{position:fixed;top:0;left:0;right:0;z-index:5;background:rgba(244,250,248,.7);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+header .wrap{display:flex;align-items:center;gap:20px;padding-top:14px;padding-bottom:14px}
+.brand{font-family:var(--serif);font-weight:400;font-size:1.38rem;color:var(--ink);text-decoration:none;margin-right:auto}
+header nav a{text-decoration:none;color:var(--muted);margin-right:22px;font-weight:700}
+header .btn{padding:12px 22px;font-size:1rem}
+
+/* первый экран */
+.hero{min-height:100vh;display:flex;align-items:center;padding-top:80px}
+.hero .who{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.hero .who img{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 8px 20px rgba(47,127,119,.18)}
+.hero .who b{display:block;font-family:var(--serif);font-size:1.38rem;color:var(--ink)}
+.hero .who span{color:var(--muted)}
+.hero .lead{font-size:1.25rem;color:var(--text);margin:22px 0 30px;max-width:30em}
+.hero small{display:block;margin-top:14px;color:var(--muted)}
+.trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.trust span{background:rgba(255,255,255,.8);border-radius:999px;padding:8px 16px;font-weight:700;font-size:1rem;color:var(--teal)}
+
+.list{list-style:none;margin:16px 0 0;padding:0}
+.list li{padding:13px 0 13px 30px;position:relative} .list li+li{border-top:1px solid #dbe9e5}
+.list li:before{content:"";position:absolute;left:4px;top:23px;width:10px;height:10px;border-radius:50%;background:var(--sage)}
+.steps{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.steps li{display:grid;grid-template-columns:46px 1fr;gap:2px 14px}
+.steps i{grid-row:span 2;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--mint2);color:var(--teal);font:800 1.1rem var(--sans);font-style:normal}
+.steps b{font-family:var(--serif);font-size:1.25rem;color:var(--ink)}
+.steps p{margin:0;color:var(--muted)}
+.row{display:grid;gap:16px;margin-top:16px}
+.row b{font-family:var(--serif);font-size:1.20rem;color:var(--ink)}
+.row p{margin:2px 0 0;color:var(--muted)}
+/* продающие пакеты */
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pack{display:flex;flex-direction:column}
+.pack.hit{background:rgba(255,255,255,.9);outline:2px solid var(--teal);transform:translateY(-12px)}
+.pack .tag{align-self:flex-start;background:var(--coral);color:#fff;border-radius:999px;padding:3px 14px;font-weight:800;font-size:.92rem;margin-bottom:12px}
+.pack h3{font-size:1.9rem}
+.pack .price{font-family:var(--serif);font-size:1.89rem;color:var(--teal);margin:6px 0 12px}
+.pack ul{margin:0 0 24px;padding-left:1.1em;color:var(--muted)}
+.pack .btn{margin-top:auto;text-align:center}
+.about{display:grid;grid-template-columns:170px 1fr;gap:24px;align-items:center;margin-top:16px}
+.about img{width:100%;border-radius:100px 100px 20px 20px}
+details{padding:14px 0} details+details{border-top:1px solid #dbe9e5}
+summary{cursor:pointer;font-family:var(--serif);font-size:1.25rem;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:1.8rem;line-height:1;color:var(--teal)}
+details[open] summary:after{content:"−"}
+details p{margin:8px 0 0;color:var(--muted)}
+form{display:grid;gap:12px;margin-top:16px}
+form label{font-weight:700;font-size:1rem;color:var(--muted)}
+form input,form select{width:100%;margin-top:6px;font:inherit;color:var(--ink);background:#fff;border:1px solid #cfe3de;border-radius:14px;padding:14px 16px}
+form [data-out]{min-height:1.4em;color:var(--teal);margin:4px 0 0}
+/* знакомство + заявка в одном окне */
+.meetwin{max-width:720px}
+.meet{font-size:1.2rem;margin:16px 0 6px}
+.formbox{margin-top:26px;padding:28px 30px;background:var(--mint);border-radius:24px}
+.formbox h3{font-size:1.8rem}
+.alt{margin:14px 0 0;color:var(--muted);font-size:1rem}
+.alt a{color:var(--teal);font-weight:800}
+/* подвал со всеми услугами */
+footer{position:relative;z-index:1;background:var(--mint2);color:var(--text);padding:70px 0 50px}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:30px}
+.svc h3{font-size:1.5rem;margin-bottom:12px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills a{display:inline-block;text-decoration:none;background:#fff;color:var(--ink);border:1px solid #cfe3de;border-radius:999px;padding:8px 14px;font-size:.98rem;font-weight:700;line-height:1.3;transition:background .2s,border-color .2s}
+.pills a:hover{background:var(--mint);border-color:var(--teal)}
+.bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;margin-top:46px;padding-top:26px;border-top:1px solid #cfe3de;color:var(--muted)}
+.fname{font-family:var(--serif);font-size:1.29rem;color:var(--ink);font-weight:400}
+.msgr{display:flex;flex-wrap:wrap;gap:10px}
+.msgr .btn{padding:12px 20px;font-size:1rem;white-space:nowrap}
+@media (max-width:900px){.svc{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.svc{grid-template-columns:1fr}.formbox{padding:20px 18px}}
+
+@media (max-width:900px){
+  #stage img{object-position:72% 50%}
+  #stage:after{background:linear-gradient(rgba(244,250,248,.25),rgba(244,250,248,.55))}
+  .packs{grid-template-columns:1fr} .pack.hit{transform:none}
+  header nav{display:none}
+  .hero{align-items:flex-end;padding-bottom:6vh}
+  .about{grid-template-columns:1fr} .about img{max-width:190px}
+}
+@media (max-width:600px){ .wrap{padding-left:16px;padding-right:16px} .win{padding:24px 22px} .brand{font-size:1.35rem} }
+@media (forced-colors:active){.win{border:2px solid CanvasText;background:Canvas}#stage{display:none}}
+.pack.course{text-decoration:none;color:inherit;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.pack.course:hover{transform:translateY(-6px);box-shadow:0 22px 44px rgba(47,127,119,.22)}
+.yicon{width:132px;height:132px;display:block;margin:14px auto 6px}
+.tagc{background:var(--teal)!important}
+.allbtn{display:block;text-align:center;width:100%;max-width:none;padding:20px;font-size:1.2rem;border-radius:22px}
+html{scroll-behavior:smooth}
+#services,#course,#price{scroll-margin-top:96px}
+.svc{grid-template-columns:repeat(2,1fr)!important;gap:20px}
+.svc>div{background:#fff;border:1px solid #cfe3de;border-top:5px solid var(--teal);border-radius:22px;padding:22px 24px 24px}
+.svc>div:nth-child(2){border-top-color:var(--coral)}
+.svc>div:nth-child(3){border-top-color:var(--sage)}
+.svc>div:nth-child(4){border-top-color:#7fb6d6}
+.svc h3{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:14px!important;border-bottom:1px solid #e3efec}
+.svc h3 i{font-style:normal;font-family:var(--sans);font-weight:800;font-size:1rem;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:var(--mint2);color:var(--teal)}
+.svc .pills a{background:var(--mint)}
+@media (max-width:700px){.svc{grid-template-columns:1fr!important}}
+/* сайт-пример: полоса сверху, рамки «Ваше фото», контакты-заглушки, низ */
+.demo{background:var(--ink);color:#fff;text-align:center;font-size:.95rem;font-weight:700;line-height:1.35;padding:8px 16px}
+.ph{display:grid;place-items:center;align-content:center;gap:6px;background:linear-gradient(160deg,#fff,var(--mint2));color:var(--teal);border:2px dashed var(--sage);font-weight:800;text-align:center}
+.ph svg{width:46%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.hero .who .ph{flex:none;width:88px;height:88px;border-radius:50%} .hero .who .ph svg{width:52px}
+.about .ph{width:100%;aspect-ratio:3/4;border-radius:100px 100px 20px 20px}
+.hero .lead{max-width:26em}
+[id]{scroll-margin-top:130px}#top{scroll-margin-top:0}
+.pack .btn{margin-top:auto}
+.contact{display:inline-block;background:#fff;color:var(--muted);border:1px dashed var(--sage);border-radius:999px;padding:11px 18px;font-size:1rem;font-weight:700;white-space:nowrap}
+.made{margin-top:34px;padding:26px 30px;border-radius:24px;background:var(--ink);color:#fff;display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:space-between}
+.made p{margin:0;max-width:40em} .made b{font-family:var(--serif);font-weight:400;font-size:1.35rem;display:block;margin-bottom:4px}
+.made a{color:#fff;font-weight:800;white-space:nowrap}
+@media (max-width:900px){.about .ph{max-width:190px}.hero{padding-top:132px}
+  #stage:after{background:linear-gradient(rgba(244,250,248,.3),rgba(244,250,248,.66) 38%,rgba(244,250,248,.5))}}
+@media (max-width:600px){.demo{font-size:.86rem;padding:7px 12px}.made{padding:22px 20px}.packs{gap:16px}.panes{padding-left:16px;padding-right:16px}form .btn{padding:17px 14px;font-size:1rem}.trust span{font-size:.92rem;padding:7px 13px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.pack.course{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="demo">Приклад сайту. Тут будуть ваші ім’я, фото й ціни</div><div class="wrap"><a class="brand" href="#top">Ваше ім’я</a>
+  <nav><a href="#how">Як я працюю</a><a href="#price">Ціни</a><a href="#faq">Запитання</a></nav>
+  <a class="btn" href="#form">Записатися</a></div></header>
+<main id="app"></main>
+<footer id="foot"></footer>
+<script src="content.js"></script>
+<script>
+const e = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const W = (h, cls = "") => `<div class="win ${cls}">${h}</div>`;
+const LI = a => a.map(x => `<li>${e(x)}</li>`).join("");
+const ROW = a => `<div class="row">${a.map(x => `<div><b>${e(x[0])}</b><p>${e(x[1])}</p></div>`).join("")}</div>`;
+const MAN = '<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="21" r="11"/><path d="M11 55c2-13 10-19 21-19s19 6 21 19"/></svg>';
+const YOGA = '<svg class="yicon" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58" fill="var(--mint2)"/><g fill="none" stroke="var(--teal)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="34" width="64" height="44" rx="7"/><path d="M53 47l17 9-17 9z"/><path d="M46 88h28"/></g></svg>';
+const CH = [
+  ["etap1", [
+    `<div class="hero" id="top"><div><div class="who"><div class="ph" role="img" aria-label="Місце для вашого фото">${MAN}</div><div><b>${e(C.name)}</b><span>${e(C.role)}. ${e(C.where)}</span></div></div>
+     <h1>${e(C.title[0])}<br>${e(C.title[1])}</h1><p class="lead">${e(C.lead)}</p>
+     <a class="btn" href="#form">${e(C.cta)}</a><small>${e(C.ctaNote)}</small>
+     <div class="trust">${C.trust.map(t => `<span>${e(t)}</span>`).join("")}</div></div></div>`,
+    W(`<h2>Якщо вам це знайомо, ви за адресою</h2><ul class="list">${LI(C.pains)}</ul>`),
+    W(`<h2 id="how">Як я працюю</h2><p class="sub">Спокійні пологи: крок за кроком, а не навмання</p><ol class="steps">${C.steps.map((s, k) => `<li><i>${k + 1}</i><b>${e(s[0])}</b><p>${e(s[1])}</p></li>`).join("")}</ol>`)]],
+  ["etap2", [
+    W(`<h2>${e(C.prep.title)}</h2>${ROW(C.prep.items)}`),
+    W(`<h2>Зі мною ви отримуєте</h2>${ROW(C.gets)}`)]],
+  ["etap3", [
+    W(`<h2 id="price">Індивідуальна робота</h2><p class="sub">Під вашу історію та ваш термін</p>`),
+    `<div class="packs">${C.packs.map(p => `<div class="win pack${p.hit ? " hit" : ""}">${p.hit ? '<span class="tag">Обирають найчастіше</span>' : ""}<h3>${e(p.t)}</h3>${p.course ? YOGA : ""}<div class="price">${e(p.p)}</div><ul>${LI(p.i)}</ul><a class="btn" href="#form" data-svc="${e(p.t)}">Обрати</a></div>`).join("")}</div>
+    <a class="btn allbtn" href="#services">Показати всі послуги <span aria-hidden="true">↓</span></a>`]],
+  ["etap4", [
+    W(`<h2>Вітаю, я ваша акушерка</h2><div class="about"><div class="ph" role="img" aria-label="Місце для вашого фото">${MAN}Ваше фото</div><div><p>${e(C.about)}</p><p class="sub" style="font-size:1.15rem">${e(C.review)}</p></div></div>`),
+    W(`<h2 id="faq">Часті запитання</h2>${C.faq.map(f => `<details><summary>${e(f[0])}</summary><p>${e(f[1])}</p></details>`).join("")}`),
+    W(`<h2 id="form">Познайомимося?</h2><p class="meet">${e(C.meet.text)}</p><ul class="list">${LI(C.meet.points)}</ul>
+      <div class="formbox"><h3>${e(C.meet.formTitle)}</h3><p class="sub" style="font-size:1.15rem">${e(C.ctaNote)}</p><form novalidate>
+      <label>Як до вас звертатися<input name="n" autocomplete="off"></label>
+      <label>Телефон або Telegram<input name="c" autocomplete="off"></label>
+      <label>Що вас цікавить<select name="w">${C.options.map(o => `<option>${e(o)}</option>`).join("")}</select></label>
+      <button class="btn" type="submit">${e(C.cta)}</button><p data-out aria-live="polite"></p></form></div>`, "meetwin")]]
+];
+document.getElementById("app").innerHTML = CH.map(c => `<section class="ch"><div class="wrap panes">${c[1].join("")}</div></section>`).join("");
+const stage = document.createElement("div"); stage.id = "stage"; stage.setAttribute("aria-hidden", "true");
+stage.innerHTML = CH.map((c, i) => `<img ${i ? "data-src" : "src"}="img/${c[0]}.webp" alt="">`).join("");
+document.body.prepend(stage);
+const imgs = [...stage.querySelectorAll("img")], secs = [...document.querySelectorAll(".ch")];
+// остальные картинки грузятся после первого экрана
+addEventListener("load", () => imgs.forEach(im => { if (im.dataset.src) im.src = im.dataset.src; }));
+// прокрутка → номер стадии p (дробный): текущая картинка гаснет в мятный туман, следующая разгорается
+let last = -1, wait = false;
+function render(){
+  wait = false; const H = innerHeight; let p = 0;
+  for (let i = 1; i < secs.length; i++){
+    const t = Math.min(1, Math.max(0, (H * .85 - secs[i].getBoundingClientRect().top) / (H * .5)));
+    p = (i - 1) + t; if (t < 1) break;
+  }
+  if (Math.abs(p - last) <= .001) return;
+  last = p;
+  imgs.forEach((im, k) => { const o = Math.max(0, 1 - Math.abs(p - k)); im.style.opacity = Math.pow(o, 2.2).toFixed(3); im.classList.toggle("live", o > .5); });
+}
+const ask = () => { if (!wait){ wait = true; requestAnimationFrame(render); } };
+addEventListener("scroll", ask, {passive:true}); addEventListener("resize", ask); render();
+// низ: все услуги по этапам, контакты, кто сделал
+document.getElementById("foot").innerHTML = `<div class="wrap" id="services">
+  <h2>Усі послуги</h2><p class="sub">Оберіть свій етап і натисніть на послугу: я підготуюся до розмови заздалегідь</p>
+  <div class="svc">${C.services.map(([g, list], k) => `<div><h3><i>${k + 1}</i>${e(g)}</h3><div class="pills">${list.map(t => `<a href="#form" data-svc="${e(t)}">${e(t)}</a>`).join("")}</div></div>`).join("")}</div>
+  <div class="bottom">
+    <div><b class="fname">${e(C.name)}</b><br>${e(C.role)}. ${e(C.where)}</div>
+    <div class="msgr"><a class="btn" href="#form">${e(C.cta)}</a>${C.contacts.map(x => `<span class="contact">${e(x)}</span>`).join("")}</div>
+  </div>
+  <div class="made"><p><b>Подобається? Цей сайт може стати вашим</b>Дайте відповідь на повідомлення, у якому було це посилання, і безкоштовно отримаєте перший екран зі своїм ім’ям.</p><a href="https://vetaltitarhub.github.io/kadryk/" target="_blank" rel="noopener">Сайт зробили ми: Кадрик</a></div></div>`;
+document.querySelectorAll("[data-svc]").forEach(a => a.addEventListener("click", () => {
+  const sel = document.querySelector("#app form select"); let o = [...sel.options].find(x => x.text === a.dataset.svc);
+  if (!o){ o = new Option(a.dataset.svc); sel.add(o, 0); }
+  sel.value = o.value;
+}));
+// пример: заявка никуда не уходит
+document.querySelector("#app form").addEventListener("submit", ev => { ev.preventDefault(); ev.target.querySelector("[data-out]").textContent = C.sent; });
+</script>
+</body>
+</html>
